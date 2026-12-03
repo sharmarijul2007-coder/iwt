@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Five Divs in One Div</title>
+
+    <style>
+        .parent {
+            background-color: lightgray;
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .child {
+            width: 100px;
+            height: 100px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .div1 { background-color: red; }
+        .div2 { background-color: blue; }
+        .div3 { background-color: green; }
+        .div4 { background-color: orange; }
+        .div5 { background-color: purple; }
+    </style>
+</head>
+
+<body>
+
+    <h2>Five Divs Inside One Parent Div</h2>
+
+    <div class="parent">
+        <div class="child div1">Div 1</div>
+        <div class="child div2">Div 2</div>
+        <div class="child div3">Div 3</div>
+        <div class="child div4">Div 4</div>
+        <div class="child div5">Div 5</div>
+    </div>
+
+</body>
+</html>

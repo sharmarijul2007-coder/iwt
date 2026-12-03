@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f4f4;
+            font-family: "Times New Roman", serif;
+        }
+
+        .container {
+            width: 700px;
+            min-height: 900px;
+            margin: 30px auto;
+            padding: 30px 70px;
+            background: linear-gradient(
+                to right,
+                #f3dede,
+                #f5eeee,
+                #eee9f5
+            );
+        }
+
+        h1 {
+            text-align: center;
+            color: #a55c5c;
+            font-size: 52px;
+            font-weight: normal;
+            margin: 0 0 25px;
+        }
+
+        .line {
+            height: 8px;
+            width: 80%;
+            margin: 0 auto 90px;
+            background-color: #405ec5;
+            border-radius: 2px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .form-row label {
+            width: 130px;
+            font-size: 22px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 310px;
+            height: 42px;
+            border: none;
+            padding: 8px;
+            font-size: 17px;
+            background-color: #e8f2e8;
+        }
+
+        textarea {
+            width: 310px;
+            height: 280px;
+            border: none;
+            resize: both;
+            padding: 10px;
+            font-size: 17px;
+            background-color: #e8f2e8;
+        }
+
+        .comments {
+            align-items: flex-start;
+        }
+
+        .comments label {
+            padding-top: 135px;
+        }
+
+        .options {
+            margin-top: 35px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .option-title {
+            width: 130px;
+            font-size: 22px;
+            color: #555;
+        }
+
+        .option {
+            margin-right: 55px;
+            font-size: 20px;
+            color: #555;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 5px;
+            accent-color: #5276c9;
+        }
+
+        select {
+            width: 125px;
+            height: 40px;
+            font-size: 16px;
+            padding: 5px;
+        }
+
+        input[type="file"] {
+            font-size: 16px;
+            width: 300px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 55px;
+            margin-top: 30px;
+            margin-left: 130px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .register {
+            background-color: #d6c6c6;
+        }
+
+        .reset {
+            background-color: #dce9ce;
+        }
+
+        .ok {
+            background-color: #d5d5df;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Application Form</h1>
+
+    <div class="line"></div>
+
+    <form>
+
+        <!-- First Name -->
+        <div class="form-row">
+            <label for="fname">First Name:</label>
+            <input
+                type="text"
+                id="fname"
+                name="fname"
+                placeholder="fname*"
+            >
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-row">
+            <label for="lname">Last Name:</label>
+            <input
+                type="text"
+                id="lname"
+                name="lname"
+            >
+        </div>
+
+        <!-- Password -->
+        <div class="form-row">
+            <label for="password">Password:</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+            >
+        </div>
+
+        <!-- Comments -->
+        <div class="form-row comments">
+            <label for="comments">Comments:</label>
+
+            <textarea
+                id="comments"
+                name="comments"
+                placeholder="enter comments"
+            ></textarea>
+        </div>
+
+        <!-- Language -->
+        <div class="options">
+
+            <div class="option-row">
+                <div class="option-title">Language</div>
+
+                <label class="option">
+                    <input type="checkbox" name="language" value="hindi" checked>
+                    Hindi
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="language" value="english">
+                    English
+                </label>
+
+                <label class="option">
+                    <input type="checkbox" name="language" value="punjabi">
+                    Punjabi
+                </label>
+            </div>
+
+            <!-- Gender -->
+            <div class="option-row">
+                <div class="option-title">Gender</div>
+
+                <label class="option">
+                    <input type="radio" name="gender" value="male">
+                    Male
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="gender" value="female">
+                    Female
+                </label>
+            </div>
+
+            <!-- Fruit -->
+            <div class="option-row">
+                <div class="option-title">Select fruit:</div>
+
+                <select name="fruit">
+                    <option value="">----select----</option>
+                    <option value="apple">Apple</option>
+                    <option value="mango">Mango</option>
+                    <option value="banana">Banana</option>
+                    <option value="orange">Orange</option>
+                </select>
+            </div>
+
+            <!-- Resume -->
+            <div class="option-row">
+                <div class="option-title">Select Resume</div>
+
+                <input type="file" name="resume">
+            </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button type="submit" class="register">
+                REGISTER
+            </button>
+
+            <button type="reset" class="reset">
+                Reset
+            </button>
+
+            <button type="button" class="ok">
+                OK
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
