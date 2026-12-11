@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GENZPRO | Gym Supplements</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #9f9991;
+            color: #111;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0b0b0b;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #b7ff00;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #b7ff00;
+        }
+
+        .cart {
+            background: #b7ff00;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            padding: 60px 7%;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.55)),
+                url("https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #b7ff00;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #b7ff00;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* CATEGORIES */
+        .section {
+            padding: 70px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+        }
+
+        .section-title span {
+            color: #7da800;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: #111;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-8px);
+            background: #1c1c1c;
+        }
+
+        .category .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .category h3 {
+            color: #b7ff00;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product {
+            background: rgba(114, 107, 107, 0.799);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 260px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .rating {
+            color: #f5a400;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .add-btn {
+            width: 100%;
+            border: none;
+            background: #111;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #b7ff00;
+            color: black;
+        }
+
+        /* OFFER */
+        .offer {
+            margin: 30px 7%;
+            padding: 60px;
+            border-radius: 20px;
+            background: #b7ff00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .offer h2 {
+            font-size: 42px;
+        }
+
+        .offer p {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .offer-btn {
+            background: black;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* WHY GENZPRO */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: #111;
+            color: white;
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+
+        .newsletter input {
+            width: 300px;
+            max-width: 80%;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .newsletter button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #b7ff00;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050505;
+            color: white;
+            padding: 50px 7% 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        footer h3 {
+            color: #b7ff00;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #aaa;
+            line-height: 2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #b7ff00;
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .products,
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .categories,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .offer {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .newsletter button {
+                margin-top: 10px;
+                margin-left: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">GENZ<span>PRO</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Supplements</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="cart">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            BUILD YOUR<br>
+            <span>BEST VERSION.</span>
+        </h1>
+
+        <p>
+            Premium gym supplements for your fitness journey.
+            Fuel your workouts, recover faster and become stronger
+            with GENZPRO.
+        </p>
+
+        <a href="#products" class="btn">
+            SHOP SUPPLEMENTS →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+    <div class="section-title">
+        <h2>SHOP BY <span>CATEGORY</span></h2>
+        <p>Everything you need for your fitness journey.</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="category">
+            <div class="icon">🥤</div>
+            <h3>Protein</h3>
+            <p>Whey & Plant Protein</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">⚡</div>
+            <h3>Pre-Workout</h3>
+            <p>Boost Your Energy</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">💪</div>
+            <h3>Creatine</h3>
+            <p>Strength & Performance</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">🔥</div>
+            <h3>Fat Burners</h3>
+            <p>Fitness & Lifestyle</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+
+    <div class="section-title">
+        <h2>BEST <span>SELLERS</span></h2>
+        <p>Popular products chosen by fitness enthusiasts.</p>
+    </div>
+
+    <div class="products">
+
+        <!-- PRODUCT 1 -->
+        <div class="product">
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=80"
+                     alt="Whey Protein">
+            </div>
+
+            <div class="product-info">
+                <h3>GENZPRO Whey Protein</h3>
+                <div class="rating">★★★★★</div>
+                <p>Premium whey protein powder.</p>
+                <br>
+                <div class="price">₹2,499</div>
+
+                <button class="add-btn" onclick="addToCart()">
+                    ADD TO CART
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+        <div class="product">
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=600&q=80"
+                     alt="Creatine">
+            </div>
+
+            <div class="product-info">
+                <h3>GENZPRO Creatine</h3>
+                <div class="rating">★★★★★</div>
+                <p>Pure creatine monohydrate.</p>
+                <br>
+                <div class="price">₹999</div>
+
+                <button class="add-btn" onclick="addToCart()">
+                    ADD TO CART
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 3 -->
+        <div class="product">
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=600&q=80"
+                     alt="Pre Workout">
+            </div>
+
+            <div class="product-info">
+                <h3>GENZPRO Pre-Workout</h3>
+                <div class="rating">★★★★☆</div>
+                <p>Energy and workout performance formula.</p>
+                <br>
+                <div class="price">₹1,299</div>
+
+                <button class="add-btn" onclick="addToCart()">
+                    ADD TO CART
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 4 -->
+        <div class="product">
+
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1595553628027-3c8c3e6f4c77?auto=format&fit=crop&w=600&q=80"
+                     alt="Mass Gainer">
+            </div>
+
+            <div class="product-info">
+                <h3>GENZPRO Mass Gainer</h3>
+                <div class="rating">★★★★★</div>
+                <p>High-calorie weight gain formula.</p>
+                <br>
+                <div class="price">₹1,899</div>
+
+                <button class="add-btn" onclick="addToCart()">
+                    ADD TO CART
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OFFER -->
+<section class="offer">
+
+    <div>
+        <h2>GET 20% OFF</h2>
+        <p>Use code <strong>GENZ20</strong> on your first order.</p>
+    </div>
+
+    <a href="#products" class="offer-btn">
+        SHOP NOW WITH GREAT PRODUCTS YOU WILL GET GREAT BODYY....
+    </a>
+
+</section>
+
+
+<!-- WHY GENZPRO -->
+<section class="section" id="about">
+
+    <div class="section-title">
+        <h2>WHY <span>GENZPRO?</span></h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">🏆</div>
+            <h3>Premium Quality</h3>
+            <p>
+                Carefully selected products designed for
+                fitness-focused customers.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>
+                Get your fitness essentials delivered
+                straight to your doorstep.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>
+                A simple and secure shopping experience
+                for every GENZPRO customer.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+    <h2>JOIN THE GENZPRO FAMILY</h2>
+
+    <p>
+        Get new product launches, offers and fitness updates.
+    </p>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email">
+
+    <button onclick="subscribe()">
+        SUBSCRIBE
+    </button>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+            <div class="logo">
+                GENZ<span>PRO</span>
+            </div>
+
+            <p>
+                Your fitness. Your journey. Your GENZPRO.
+            </p>
+        </div>
+
+        <div>
+            <h3>Shop</h3>
+            <p><a href="#products">Protein</a></p>
+            <p><a href="#products">Creatine</a></p>
+            <p><a href="#products">Pre-Workout</a></p>
+            <p><a href="#products">Mass Gainer</a></p>
+        </div>
+
+        <div>
+            <h3>Support</h3>
+            <p><a href="#">Contact Us</a></p>
+            <p><a href="#">Shipping</a></p>
+            <p><a href="#">Returns</a></p>
+            <p><a href="#">FAQs</a></p>
+        </div>
+
+        <div>
+            <h3>Follow Us</h3>
+            <p><a href="https://www.instagram.com/" target="_blank">Instagram</a></p>
+            <p><a href="https://www.youtube.com/" target="_blank">YouTube</a></p>
+            <p><a href="https://www.facebook.com/" target="_blank">Facebook</a></p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 GENZPRO. All Rights Reserved.
+    </div>
+
+</footer>
+
+
+<script>
+
+    let cartCount = 0;
+
+    function addToCart() {
+
+        cartCount++;
+
+        document.getElementById("cartCount").innerText = cartCount;
+
+        alert("Product added to your GENZPRO cart! 🛒");
+
+    }
+
+
+    function subscribe() {
+
+        const email = document.getElementById("email").value;
+
+        if (email === "") {
+
+            alert("Please enter your email.");
+
+        } else {
+
+            alert("Welcome to GENZPRO! 💪");
+
+            document.getElementById("email").value = "";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
+
