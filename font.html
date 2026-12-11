@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Radial Gradient Size</title>
+
+    <style>
+        .closest-side {
+            height: 150px;
+            width: 250px;
+            background-color: red;
+            background-image: radial-gradient(
+                closest-side at 70% 60%,
+                yellow, black
+            );
+        }
+
+        .farthest-side {
+            height: 150px;
+            width: 250px;
+            background-color: red;
+            background-image: radial-gradient(
+                farthest-side at 70% 60%,
+                yellow, black
+            );
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Radial Gradient - The Size Parameter</h2>
+
+    <h3>Closest Side</h3>
+    <div class="closest-side"></div>
+
+    <h3>Farthest Side</h3>
+    <div class="farthest-side"></div>
+
+</body>
+</html>

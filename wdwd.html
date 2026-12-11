@@ -1,0 +1,118 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Personal Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050505;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-box {
+            width: 400px;
+            padding: 35px;
+            background: #101010;
+            border: 1px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 0 30px #00ffff;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px #00ffff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            background: #181818;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 12px #00ffff;
+        }
+
+        input[readonly] {
+            color: #00ffff;
+            background: #111111;
+        }
+
+        input[type="submit"] {
+            background: #00ffff;
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px #00ffff;
+        }
+
+        input[type="submit"]:hover {
+            background: white;
+            box-shadow: 0 0 25px #00ffff;
+        }
+
+        .ai-text {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+
+        <h2>◈ AI PERSONAL FORM ◈</h2>
+
+        <div class="ai-text">
+            FUTURE • TECHNOLOGY • AI
+        </div>
+
+        <form>
+
+            <label>First Name</label>
+            <input type="text" placeholder="Enter your first name">
+
+            <label>Last Name</label>
+            <input type="text" value="Sharma" readonly>
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Date</label>
+            <input type="date">
+
+            <input type="submit" value="SUBMIT">
+
+        </form>
+
+    </div>
+
+</body>
+</html>
+```
